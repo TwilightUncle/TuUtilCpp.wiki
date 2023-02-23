@@ -1,7 +1,7 @@
 # mpl クラス・コンテナ
 mplにおける識別子やデフォルトのコンテナとして扱う想定で、空クラス・空テンプレートクラスを定義しています。
 
-### 本ページで解説する機能
+### 目次
 - [ignore_type](#ignore_type)
 - [type_list](#type_list)
 - [value_list](#value_list)
