@@ -1,12 +1,12 @@
 # mpl クラス・コンテナ
 mplにおける識別子やデフォルトのコンテナとして扱う想定で、空クラス・空テンプレートクラスを定義しています。
 
-本ページで解説する機能
-: [`tuutil::mpl::ignore_type`](#tuutilmplignore_type)
-: [`tuutil::mpl::type_list`](#tuutilmpltype_list)
-: [`tuutil::mpl::value_list`](#tuutilmplvalue_list)
+### 本ページで解説する機能
+- [ignore_type](#ignore_type)
+- [type_list](#type_list)
+- [value_list](#value_list)
 
-## `tuutil::mpl::ignore_type`
+## ignore_type
 ```cpp
 namespace tuutil::mpl {
     struct ignore_type {};
@@ -31,7 +31,7 @@ static_assert(not_exists_float, "float is not exists.");
 int main() {}
 ```
 
-## `tuutil::mpl::type_list`
+## type_list
 ```cpp
 namespace tuutil::mpl {
     template <class... Types>
@@ -41,9 +41,9 @@ namespace tuutil::mpl {
 
 ### 概要
 型テンプレートパラメータパックを保持することが目的の空のテンプレートクラスです。  
-TuUtilCpp内では、テンプレートパラメータパックを扱う際の標準的なコンテナとして使用していますが、`std::tuple`のような任意数の型テンプレートパラメータを指定可能な型も同じように使用することが可能です。
+TuUtilCpp内では、テンプレートパラメータパックを扱う際の標準的なコンテナとして使用していますが、`std::tuple`のような任意数の型テンプレートパラメータを指定可能なテンプレート型も同じように使用することが可能です。
 
-## `tuutil::mpl::value_list`
+## value_list
 ```cpp
 namespace tuutil::mpl {
     template <auto... Values>
