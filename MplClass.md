@@ -2,9 +2,9 @@
 mplにおける識別子やデフォルトのコンテナとして扱う想定で、空クラス・空テンプレートクラスを定義しています。
 
 本ページで解説する機能
-: `tuutil::mpl::ignore_type`
-: `tuutil::mpl::type_list`
-: `tuutil::mpl::value_list`
+: [`tuutil::mpl::ignore_type`](#tuutilmplignore_type)
+: [`tuutil::mpl::type_list`](#tuutilmpltype_list)
+: [`tuutil::mpl::value_list`](#tuutilmplvalue_list)
 
 ## `tuutil::mpl::ignore_type`
 ```cpp
