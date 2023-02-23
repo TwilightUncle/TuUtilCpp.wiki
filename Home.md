@@ -14,7 +14,7 @@
 |機能へのリンク|概要|該当機能の識別子|
 |----|----|----|
 |[クラス・コンテナ](https://github.com/TwilightUncle/TuUtilCpp/wiki/MplClasses)|mplにおける識別子やデフォルトのコンテナとして扱う想定の空クラスです。|`ignore_type`, `type_list`, `value_list`|
-|メタ関数の高階関数化|畳み込みや`map`のような機能に、直接メタ関数を指定するのは使い勝手が悪いため、型テンプレートパラメータとして扱うことができるよう、メタ関数を変換します。|`quote`, `bind`, `apply`, `flip`, `relay`, `apply_list`|
+|[メタ関数の高階関数化](https://github.com/TwilightUncle/TuUtilCpp/wiki/MplMetaCallback)|畳み込みや`map`のような機能に、直接メタ関数を指定するのは使い勝手が悪いため、型テンプレートパラメータとして扱うことができるよう、メタ関数を変換します。|`quote`, `bind`, `apply`, `flip`, `relay`, `apply_list`|
 |非型から型、テンプレートから型への変換|パラメータパックに型、非型、テンプレート型が入り混じっていると画一的に処理を行うことが困難です。そのため、mplではパラメータパックを型に統一した上で操作を行うことを前提としており、その前準備として型へ変換するための手段を用意しています。|`lift`, `liftv`, `value_constant`|
 |map|テンプレートパラメータパックの全要素に対して同じ処理を適用します。|`map`, `map_if`, `t_v_map`|
 |畳み込み|`std::accumulate`あたりのテンプレートパラメータパックバージョン。|`foldl`, `foldr`|
