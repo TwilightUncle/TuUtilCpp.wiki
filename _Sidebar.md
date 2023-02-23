@@ -2,7 +2,7 @@
 ## 機能
 ### mpl
 - [[クラス・コンテナ|MplClasses]]
-- 高階関数
+- [[メタ関数の高階関数化|MplMetaCallback]]
 - 畳み込み
 - map
 

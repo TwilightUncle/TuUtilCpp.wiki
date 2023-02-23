@@ -77,6 +77,9 @@ using binded4 = mpl::bind<quoted>;
 // bindした物に対してさらに追加で部分適用可能
 using binded_binded1 = mpl::bind<binded1, short, bool>;
 
+// 部分適用したメタ関数を型テンプレートパラメータとして指定可能
+using type_list1 = mpl::type_list<int, quoted, binded1, binded_binded1>;
+
 int main() {}
 ```
 
