@@ -190,6 +190,7 @@ using is_derived_BaseClass = mpl::bind<
 >;
 
 // 部分適用により、上記定義の DerivedClass の基底型か判定するメタ関数を作成
+// flipを使用することで、is_base_ofの第2引数を先に部分適用させている
 using is_base_of_DerivedClass = mpl::bind<
     mpl::quote<mpl::flip>,
     mpl::quote<std::is_base_of>,
@@ -203,4 +204,70 @@ int main() {}
 ```
 
 ## relay
+```cpp
+namespace tuutil::mpl {
+    template <class Arg, class QuotedMetaFuncList>
+    struct relay {
+        using type = ...;
+        static constexpr auto value = ...;
+    };
+
+    // 直接型の実行結果を取り出すエイリアス。
+    template <class Arg, class QuotedMetaFuncList>
+    using relay_t = relay<Arg, QuotedMetaFuncList>::type;
+
+    // 直接値の実行結果を取り出すエイリアス。
+    template <class Arg, class QuotedMetaFuncList>
+    constexpr auto relay_v = relay<Arg, QuotedMetaFuncList>::value;
+}
+```
+- テンプレートパラメータ
+    - Arg - 型テンプレートパラメータ。QuotedMetaFuncListが持つ各メタ関数に順番に食わせていく。
+    - QuotedMetaFuncList - `mpl::quote`または`mpl::bind`実行済みの複数のメタ関数を型テンプレートパラメータパックとして持つ型。全て1つだけ型パラメータパックを受け取るメタ関数でなければならない
+- メンバ
+    - type - 型の結果が格納される。※最後に実行したメタ関数に該当メンバが存在する場合のみ
+    - value - 値の結果が格納される。※最後に実行したメタ関数に該当メンバが存在する場合のみ
+
+### 概要
+型リストとして渡した複数のメタ関数に、テンプレートパラメータを食わせ、その結果を次のメタ関数に食わせ、といった処理を実行します。  
+1つの式で書こうとすると、呼び出し階層が深くなってしまうが、新たに型エイリアスを定義するほどでもないような場合に、使用することを想定しています。
+
+### 例
+```cpp
+#include <type_traits>
+#include <tuutilcpp/mpl.hpp>
+using namespace tuutil;
+
+// mpl::relay未使用版
+using not_use_relay = std::add_pointer_t<
+    std::add_const_t<
+        std::make_signed_t<unsigned int>
+    >
+>;
+
+// mpl::relay使用版
+using use_relay = mpl::relay_t<
+    unsigned int,
+    mpl::type_list<
+        mpl::quote<std::make_signed>,
+        mpl::quote<std::add_const>,
+        mpl::quote<std::add_pointer>
+    >
+>;
+
+// not_use_relay, use_relayどちらも行っている処理は一緒
+static_assert(std::is_same_v<not_use_relay, use_relay>, "Both are 'const int *'.");
+
+int main() {}
+```
+
 ## apply_list
+```cpp
+namespace tuutil::mpl {
+}
+```
+
+### 概要
+### 例
+```cpp
+```
