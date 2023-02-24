@@ -106,7 +106,7 @@ namespace tuutil::mpl {
 ```
 - テンプレートパラメータ
     - QuotedMetaF - `mpl::quote`または`mpl::bind`実行済みのメタ関数
-    - Args - 指定されたQuotedMetaFに応じた数のテンプレートパラメータ
+    - Args - 指定されたQuotedMetaFに応じた数の型テンプレートパラメータ
 - メンバ
     - type - 型の結果が格納される。※元のメタ関数に該当メンバが存在する場合のみ
     - value - 値の結果が格納される。※元のメタ関数に該当メンバが存在する場合のみ
@@ -147,5 +147,60 @@ int main() {}
 ```
 
 ## flip
+```cpp
+namespace tuutil::mpl {
+    template <class QuotedMetaF, class Arg2, class Arg1>
+    using flip = apply<F, Arg1, Arg2>;
+
+    // 直接型の実行結果を取り出すエイリアス。
+    template <MetaCallable F, class Arg2, class Arg1>
+    using flip_t = flip<F, Arg2, Arg1>::type;
+
+    // 直接値の実行結果を取り出すエイリアス。
+    template <MetaCallable F, class Arg2, class Arg1>
+    constexpr auto flip_v = flip<F, Arg2, Arg1>::value;
+}
+```
+- テンプレートパラメータ
+    - QuotedMetaF - `mpl::quote`または`mpl::bind`実行済みのメタ関数
+    - Arg2 - QuotedMetaFを実行する際、第2引数として渡す型テンプレートパラメータ
+    - Arg1 - QuotedMetaFを実行する際、第1引数として渡す型テンプレートパラメータ
+- メンバ - [apply](#apply)を参照
+
+### 概要
+2つの型テンプレートパラメータを受け取り、順番を入れ替えてメタ関数を実行します。  
+`mpl::apply`のエイリアスとして定義されており、部分適用と併せて使用することを想定しています。  
+
+### 例
+```cpp
+#include <type_traits>
+#include <tuutilcpp/mpl.hpp>
+using namespace tuutil;
+
+using quoted_is_convertible = mpl::quote<std::is_convertible>;
+static_assert(mpl::flip_v<quoted_is_convertible, double, int>, "Same as 'std::is_convertible_v<int, double>'.");
+
+class BaseClass {};
+class DerivedClass : BaseClass {};
+
+// 部分適用により、上記定義の BaseClass を継承した型か判定するメタ関数を作成
+using is_derived_BaseClass = mpl::bind<
+    mpl::quote<std::is_base_of>,
+    BaseClass
+>;
+
+// 部分適用により、上記定義の DerivedClass の基底型か判定するメタ関数を作成
+using is_base_of_DerivedClass = mpl::bind<
+    mpl::quote<mpl::flip>,
+    mpl::quote<std::is_base_of>,
+    DerivedClass
+>;
+
+static_assert(mpl::apply_v<is_derived_BaseClass, DerivedClass>, "Same as 'std::is_base_of_v<BaseClass, DerivedClass>'.");
+static_assert(mpl::apply_v<is_base_of_DerivedClass, BaseClass>, "Same as 'std::is_base_of_v<BaseClass, DerivedClass>'.");
+
+int main() {}
+```
+
 ## relay
 ## apply_list
