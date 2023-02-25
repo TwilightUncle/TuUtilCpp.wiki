@@ -60,8 +60,8 @@ namespace tuutil::mpl {
 }
 ```
 - テンプレートパラメータ
-    - Pred - [`mpl::quote`](MplMetaCallback#quote)または[`mpl::bind`](MplMetaCallback#bind)実行済みで、型テンプレートパラメータを一つだけ受け取り、真偽判定可能なコンパイル時メンバ定数`value`を返すメタ関数。
-    - F - [`mpl::quote`](MplMetaCallback#quote)または[`mpl::bind`](MplMetaCallback#bind)実行済みで、型テンプレートパラメータを一つだけ受け取り、メンバ型`type`を返すメタ関数。
+    - Pred - [`mpl::quote`](MplMetaCallback#quote)または[`mpl::bind`](MplMetaCallback#bind)実行済みで、型テンプレートパラメータを1つだけ受け取り、真偽判定可能なコンパイル時メンバ定数`value`を返すメタ関数。
+    - F - [`mpl::quote`](MplMetaCallback#quote)または[`mpl::bind`](MplMetaCallback#bind)実行済みで、型テンプレートパラメータを1つだけ受け取り、メンバ型`type`を返すメタ関数。
     - TypeList - 型パラメータパックを持つ型
 - メンバ
     - type - 結果が格納される。
