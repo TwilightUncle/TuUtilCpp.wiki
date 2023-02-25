@@ -153,11 +153,11 @@ namespace tuutil::mpl {
     using flip = apply<F, Arg1, Arg2>;
 
     // 直接型の実行結果を取り出すエイリアス。
-    template <MetaCallable F, class Arg2, class Arg1>
+    template <class QuotedMetaF, class Arg2, class Arg1>
     using flip_t = flip<F, Arg2, Arg1>::type;
 
     // 直接値の実行結果を取り出すエイリアス。
-    template <MetaCallable F, class Arg2, class Arg1>
+    template <class QuotedMetaF, class Arg2, class Arg1>
     constexpr auto flip_v = flip<F, Arg2, Arg1>::value;
 }
 ```
@@ -223,7 +223,7 @@ namespace tuutil::mpl {
 ```
 - テンプレートパラメータ
     - Arg - 型テンプレートパラメータ。QuotedMetaFuncListが持つ各メタ関数に順番に食わせていく。
-    - QuotedMetaFuncList - `mpl::quote`または`mpl::bind`実行済みの複数のメタ関数を型テンプレートパラメータパックとして持つ型。全て1つだけ型パラメータパックを受け取るメタ関数でなければならない
+    - QuotedMetaFuncList - `mpl::quote`または`mpl::bind`実行済みの複数のメタ関数を型テンプレートパラメータパックとして持つ型。全て1つだけ型パラメータを受け取るメタ関数でなければならない
 - メンバ
     - type - 型の結果が格納される。※最後に実行したメタ関数に該当メンバが存在する場合のみ
     - value - 値の結果が格納される。※最後に実行したメタ関数に該当メンバが存在する場合のみ
@@ -264,10 +264,50 @@ int main() {}
 ## apply_list
 ```cpp
 namespace tuutil::mpl {
+    template <class QuotedMetaF, class ArgList>
+    struct apply_list {
+        using type = ...;
+        static constexpr auto value = ...;
+    };
+
+    // 直接型の実行結果を取り出すエイリアス。
+    template <class QuotedMetaF, class ArgList>
+    using apply_list_t = apply_list<F, ArgList>::type;
+
+    // 直接値の実行結果を取り出すエイリアス。
+    template <class QuotedMetaF, class ArgList>
+    constexpr auto apply_list_v = apply_list<F, ArgList>::value;
 }
 ```
+- テンプレートパラメータ
+    - QuotedMetaF - `mpl::quote`または`mpl::bind`実行済みのメタ関数
+    - ArgList - 指定されたQuotedMetaFに応じた数の型テンプレートパラメータを持つ型
+- メンバ
+    - type - 型の結果が格納される。※元のメタ関数に該当メンバが存在する場合のみ
+    - value - 値の結果が格納される。※元のメタ関数に該当メンバが存在する場合のみ
 
 ### 概要
+`mpl::quote`または`mpl::bind`実行済みのメタ関数にテンプレートパラメータを適用し、結果を取得します。  
+[`mpl::apply`](#apply)との違いは、メタ関数に渡すテンプレートパラメータを[[`mpl::type_list`|MplClasses#type_list]]のようなテンプレートパラメータパックを持つ型にまとめるところです。
+
 ### 例
 ```cpp
+#include <tuple>
+#include <type_traits>
+#include <tuutilcpp/mpl.hpp>
+using namespace tuutil;
+
+using quoted_is_same = mpl::quote<std::is_same>;
+
+// mpl::applyとの比較。
+static_assert(
+    // apply_listは引数となる型パラメータをtype_listでくくっている
+    mpl::apply_list_v<quoted_is_same, mpl::type_list<int, int>> &&
+    // tupleのような型テンプレートパラメータを受け取るクラスでも可能
+    mpl::apply_list_v<quoted_is_same, std::tuple<int, int>> &&
+    // applyで同様の処理を行う
+    mpl::apply_v<quoted_is_same, int, int>
+);
+
+int main() {}
 ```
