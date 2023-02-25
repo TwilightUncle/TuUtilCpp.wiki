@@ -288,7 +288,7 @@ namespace tuutil::mpl {
 
 ### 概要
 `mpl::quote`または`mpl::bind`実行済みのメタ関数にテンプレートパラメータを適用し、結果を取得します。  
-[`mpl::apply`](#apply)との違いは、メタ関数に渡すテンプレートパラメータを[[`mpl::type_list`|MplClasses#type_list]]のようなテンプレートパラメータパックを持つ型にまとめるところです。
+[`mpl::apply`](#apply)との違いは、メタ関数に渡すテンプレートパラメータを[`mpl::type_list`](MplClasses#type_list)のようなテンプレートパラメータパックを持つ型にまとめるところです。
 
 ### 例
 ```cpp
