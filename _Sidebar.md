@@ -3,8 +3,8 @@
 ### mpl
 - [[クラス・コンテナ|MplClasses]]
 - [[メタ関数の高階関数化|MplMetaCallback]]
-- 畳み込み
-- map
+- [[map|MplMap]]
+- [[畳み込み|MplFold]]
 
 ### cstr  
 ### regex  

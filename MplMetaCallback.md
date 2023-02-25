@@ -49,12 +49,12 @@ namespace tuutil::mpl {
 }
 ```
 - テンプレートパラメータ
-    - QuotedMetaF - `mpl::quote`または`mpl::bind`実行済みのメタ関数
+    - QuotedMetaF - [`mpl::quote`](MplMetaCallback#quote)または[`mpl::bind`](MplMetaCallback#bind)実行済みのメタ関数
     - PartialArgs - 前から順に部分適用するテンプレートパラメータ
 
 ### 概要
-`mpl::quote`または`mpl::bind`実行済みのメタ関数に対してテンプレートパラメータの部分適用を行います。  
-`mpl::bind`では元のメタ関数に指定するテンプレートパラメータの数より、多くのテンプレートパラメータを束縛できてしまいますが、以下の`mpl::apply`等でコンパイルエラーとなってしまうため、元のテンプレートパラメータの数より束縛したパラメータの数が多くならないよう注意されたし。
+[`mpl::quote`](#quote)または`mpl::bind`実行済みのメタ関数に対してテンプレートパラメータの部分適用を行います。  
+`mpl::bind`では元のメタ関数に指定するテンプレートパラメータの数より、多くのテンプレートパラメータを束縛できてしまいますが、以下の[`mpl::apply`](#apply)等でコンパイルエラーとなってしまうため、元のテンプレートパラメータの数より束縛したパラメータの数が多くならないよう注意されたし。
 
 ### 例
 ```cpp
@@ -105,7 +105,7 @@ namespace tuutil::mpl {
 }
 ```
 - テンプレートパラメータ
-    - QuotedMetaF - `mpl::quote`または`mpl::bind`実行済みのメタ関数
+    - QuotedMetaF - [`mpl::quote`](MplMetaCallback#quote)または[`mpl::bind`](MplMetaCallback#bind)実行済みのメタ関数
     - Args - 指定されたQuotedMetaFに応じた数の型テンプレートパラメータ
 - メンバ
     - type - 型の結果が格納される。※元のメタ関数に該当メンバが存在する場合のみ
@@ -162,7 +162,7 @@ namespace tuutil::mpl {
 }
 ```
 - テンプレートパラメータ
-    - QuotedMetaF - `mpl::quote`または`mpl::bind`実行済みのメタ関数
+    - QuotedMetaF - [`mpl::quote`](MplMetaCallback#quote)または[`mpl::bind`](MplMetaCallback#bind)実行済みのメタ関数
     - Arg2 - QuotedMetaFを実行する際、第2引数として渡す型テンプレートパラメータ
     - Arg1 - QuotedMetaFを実行する際、第1引数として渡す型テンプレートパラメータ
 - メンバ - [apply](#apply)を参照
@@ -223,7 +223,7 @@ namespace tuutil::mpl {
 ```
 - テンプレートパラメータ
     - Arg - 型テンプレートパラメータ。QuotedMetaFuncListが持つ各メタ関数に順番に食わせていく。
-    - QuotedMetaFuncList - `mpl::quote`または`mpl::bind`実行済みの複数のメタ関数を型テンプレートパラメータパックとして持つ型。全て1つだけ型パラメータを受け取るメタ関数でなければならない
+    - QuotedMetaF - [`mpl::quote`](MplMetaCallback#quote)または[`mpl::bind`](MplMetaCallback#bind)実行済みのメタ関数。全て1つだけ型パラメータを受け取るメタ関数でなければならない
 - メンバ
     - type - 型の結果が格納される。※最後に実行したメタ関数に該当メンバが存在する場合のみ
     - value - 値の結果が格納される。※最後に実行したメタ関数に該当メンバが存在する場合のみ
@@ -280,7 +280,7 @@ namespace tuutil::mpl {
 }
 ```
 - テンプレートパラメータ
-    - QuotedMetaF - `mpl::quote`または`mpl::bind`実行済みのメタ関数
+    - QuotedMetaF - [`mpl::quote`](MplMetaCallback#quote)または[`mpl::bind`](MplMetaCallback#bind)実行済みのメタ関数
     - ArgList - 指定されたQuotedMetaFに応じた数の型テンプレートパラメータを持つ型
 - メンバ
     - type - 型の結果が格納される。※元のメタ関数に該当メンバが存在する場合のみ
