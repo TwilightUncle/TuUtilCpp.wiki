@@ -1,6 +1,6 @@
 ## [[Home]]  
 ## 機能
-### mpl
+### [mpl](Mpl)
 - [[クラス・コンテナ|MplClasses]]
 - [[メタ関数の高階関数化|MplMetaCallback]]
 - [[map|MplMap]]
