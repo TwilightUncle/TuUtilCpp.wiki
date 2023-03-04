@@ -4,7 +4,7 @@
 - [count](#count)
 - [count_if](#count_if)
 - [find_if](#find_if)
-<!-- - [exists](#exists)
+- [exists](#exists)
 - [exists_if](#exists_if)
 - [index_of](#index_of)
 - [push_back](#push_back)
@@ -20,7 +20,7 @@
 - [extract_if](#extract_if)
 - [remove_if](#remove_if)
 - [unique](#unique)
-- [is_unique](#is_unique) -->
+- [is_unique](#is_unique)
 
 ## count
 ```cpp
@@ -159,58 +159,128 @@ int main() {}
 ```
 
 ## exists
-<!-- ```cpp
+```cpp
 namespace tuutil::mpl {
+    template <class T, class TypeList>
+    struct exists {
+        static constexpr bool value = ...;
+    };
+
+    // 直接値の実行結果を取り出すエイリアス。
+    template <class T, class TypeList>
+    constexpr auto exists_v = exists<T, TypeList>::value;
 }
 ```
 - テンプレートパラメータ
+    - T - 任意の型テンプレートパラメータ
+    - TypeList - 型テンプレートパラメータパックを持つ型
 - メンバ
+    - value - `T`が`TypeList`の持つパラメータパック内に存在している場合真
 
 ### 概要
+`T`が`TypeList`の持つパラメータパック内に存在しているか判定します。
 
 ### 例
 ```cpp
 #include <tuutilcpp/mpl.hpp>
 using namespace tuutil;
 
+// intが存在するか判定
+static_assert(mpl::exists_v<int, mpl::type_list<char, void, int, float>>);
+static_assert(!mpl::exists_v<int, mpl::type_list<char, void, double, float>>);
+
 int main() {}
-``` -->
+```
 
 ## exists_if
-<!-- ```cpp
+```cpp
 namespace tuutil::mpl {
+    template <MetaCallable Pred, class TypeList>
+    struct exists_if {
+        static constexpr bool value = ...;
+    };
+
+    // 直接値の実行結果を取り出すエイリアス。
+    template <MetaCallable Pred, class TypeList>
+    constexpr auto exists_if_v = exists_if<Pred, TypeList>::value;
 }
 ```
 - テンプレートパラメータ
+    - Pred - [`mpl::quote`](MplMetaCallback#quote)または[`mpl::bind`](MplMetaCallback#bind)実行済みで、型テンプレートパラメータを1つだけ受け取り、真偽判定可能なコンパイル時メンバ定数`value`を返すメタ関数。
+    - TypeList - 型テンプレートパラメータパックを持つ型
 - メンバ
+    - value - `Pred`の実行結果真となる型が`TypeList`の持つパラメータパック内に存在している場合真
 
 ### 概要
+`TypeList`へ渡された型が持つ型テンプレートパラメータパックのうち、`Pred`を適用した結果が真である型が存在しているかどうか判定します。 
 
 ### 例
 ```cpp
+#include <type_traits>
 #include <tuutilcpp/mpl.hpp>
 using namespace tuutil;
 
+using quoted_is_integral = mpl::quote<std::is_integral>;
+
+// 整数型が存在するか判定するメタ関数を定義
+template <class TypeList>
+using exists_integral = mpl::apply<
+    mpl::bind<mpl::quote<mpl::exists_if>, quoted_is_integral>,
+    TypeList
+>;
+template <class TypeList>
+constexpr auto exists_integral_v = exists_integral<TypeList>::value;
+
+static_assert(exists_integral_v<mpl::type_list<void, float, char, double>>);
+static_assert(exists_integral_v<mpl::type_list<void, short, float, double>>);
+static_assert(!exists_integral_v<mpl::type_list<void, std::true_type, float, double>>);
+
 int main() {}
-``` -->
+```
 
 ## index_of
-<!-- ```cpp
+```cpp
 namespace tuutil::mpl {
+    template <class T, class TypeList>
+    struct index_of {
+        static constexpr int value = ...;
+    };
+
+    // 直接値の実行結果を取り出すエイリアス。
+    template <class T, class TypeList>
+    constexpr auto index_of_v = index_of<T, TypeList>::value;
 }
 ```
 - テンプレートパラメータ
+    - T - 任意の型テンプレートパラメータ
+    - TypeList - 型テンプレートパラメータパックを持つ型
 - メンバ
+    - value - 最初に見つかった`T`と一致する型の位置。結果なしの場合、`-1`
 
 ### 概要
+`TypeList`の持つテンプレートパラメータパックの要素のうち、`T`と同じ型の位置を取得します。  
+`TypeList`の持つテンプレートパラメータパックに`T`が含まれない場合、`-1`が返されます。
 
 ### 例
 ```cpp
+#include <type_traits>
 #include <tuutilcpp/mpl.hpp>
 using namespace tuutil;
 
+constexpr auto int_position = mpl::index_of_v<
+    int,
+    mpl::type_list<void, int, float, char>
+>;
+static_assert(int_position == 1);
+
+constexpr auto not_found = mpl::index_of_v<
+    int,
+    mpl::type_list<void, float>
+>;
+static_assert(not_found == -1);
+
 int main() {}
-``` -->
+```
 
 ## push_back
 
