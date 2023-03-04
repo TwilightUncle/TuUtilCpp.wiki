@@ -16,3 +16,52 @@
 |[map](MplMap)|テンプレートパラメータパックの全要素に対して同じ処理を適用します。|`map`, `map_if`, `t_v_map`|
 |[畳み込み](MplFold)|`std::accumulate`あたりのテンプレートパラメータパックバージョン。|`foldl`, `foldr`|
 |[パラメータパックの操作・判定](MplOthers)|他、パラメータパックに対して操作や判定を行うメタ関数の解説です。|`count`, `count_if`, `find_if`, `exists`, `exists_if`, `index_of`, `push_back`, `push_front`, `reverse`, `has_type_parameters`. `copy`, `is_same_types`, `contains`, `get_front`, `concat_list`, `get`, `extract_if`, `remove_if`, `unique`, `is_unique`|
+
+## 例
+```cpp
+#include <tuple>
+#include <type_traits>
+#include <tuutilcpp/mpl.hpp>
+
+using namespace tuutil;
+
+// テンプレートパラメータを埋めていないメタ関数を型と同じ文脈で利用できるようにする
+using quoted_is_same = mpl::quote<std::is_same>;
+static_assert(!std::is_same_v<quoted_is_same, int>);  // 型としてメタ関数のテンプレート引数に指定できる
+
+// テンプレート引数を部分適用することによって、quoted_is_sameからint型か判定するメタ関数を作成する
+using binded_is_int = mpl::bind<quoted_is_same, int>;
+
+// quote及び、bindしたメタ関数を実行する
+static_assert(mpl::apply_v<quoted_is_same, int, int>); // std::is_same_v<int, int>と同様
+static_assert(mpl::apply_v<binded_is_int, int>); // int型の場合のみ真となる
+
+using types = std::tuple<int, double, float, char, int, float>;
+
+// 整数型を抽出
+using integral_types = mpl::extract_if_t<mpl::quote<std::is_integral>, types>;
+static_assert(std::is_same_v<integral_types, std::tuple<int, char, int>>);
+
+// int型を除去
+using not_int_types = mpl::remove_if_t<mpl::bind<mpl::quote<std::is_same>, int>, types>;
+static_assert(std::is_same_v<not_int_types, std::tuple<double, float, char, float>>);
+
+// 重複している要素を除去
+using unique_types = mpl::unique_t<types>;
+static_assert(std::is_same_v<unique_types, std::tuple<int, double, float, char>>);
+
+// 一部メタ関数は非型テンプレートパラメータパックを持つ型の要素操作にも対応している
+template <auto... VParameters> struct val_list {};
+using values = val_list<int(1), double(1), int(2), int(1), char(1), double(1), float(1)>;
+
+// valuesに対して要素の並びの反転、要素の左回転、重複している要素(値と型どちらも一致しているもの)の削除を順に行う
+using result_values = mpl::relay_t<
+    values,
+    mpl::type_list<
+        mpl::quote<mpl::reverse>,
+        mpl::quote<mpl::rotatel>,
+        mpl::quote<mpl::unique>
+    >
+>;
+static_assert(std::is_same_v<result_values, val_list<double(1), char(1), int(1), int(2), float(1)>>);
+```
